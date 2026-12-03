@@ -1,0 +1,89 @@
+{
+  "examples": [
+    {
+      "label": "AWS-native serverless app",
+      "name": "Order Events (AWS-native)",
+      "provider": "Amazon Web Services",
+      "services": [
+        {
+          "service_id": "aws-lambda"
+        },
+        {
+          "service_id": "aws-dynamodb"
+        },
+        {
+          "service_id": "aws-sqs"
+        },
+        {
+          "service_id": "aws-cognito"
+        },
+        {
+          "service_id": "aws-cloudwatch"
+        },
+        {
+          "service_id": "aws-s3"
+        },
+        {
+          "service_id": "aws-alb"
+        }
+      ]
+    },
+    {
+      "label": "Portable containers on Azure",
+      "name": "Order Events (portable on Azure)",
+      "provider": "Microsoft Azure",
+      "services": [
+        {
+          "service_id": "azure-aks"
+        },
+        {
+          "service_id": "azure-postgresql"
+        },
+        {
+          "service_id": "minio"
+        },
+        {
+          "service_id": "keycloak"
+        },
+        {
+          "service_id": "prometheus-grafana"
+        },
+        {
+          "service_id": "nginx"
+        },
+        {
+          "service_id": "apache-kafka"
+        },
+        {
+          "name": "Internal billing gateway",
+          "category": "other"
+        }
+      ]
+    },
+    {
+      "label": "Azure PaaS stack",
+      "name": "Order Events (Azure PaaS)",
+      "provider": "Microsoft Azure",
+      "services": [
+        {
+          "service_id": "azure-app-service"
+        },
+        {
+          "service_id": "azure-sql-database"
+        },
+        {
+          "service_id": "azure-blob-storage"
+        },
+        {
+          "service_id": "azure-entra-id"
+        },
+        {
+          "service_id": "azure-monitor"
+        },
+        {
+          "service_id": "azure-service-bus"
+        }
+      ]
+    }
+  ]
+}

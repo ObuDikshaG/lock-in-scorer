@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock-in assessment: {{ r.application }}</title>
+<style>
+body{font:15px/1.55 "Segoe UI",system-ui,sans-serif;color:#17202e;max-width:900px;margin:32px auto;padding:0 20px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 8px;border-bottom:1px solid #d9dfe8;padding-bottom:4px}
+.meta{color:#5b6677}.score{display:flex;gap:20px;align-items:center;margin:16px 0}.big{font-size:52px;font-weight:700}
+.Low{color:#14794a}.Medium{color:#a8650a}.High{color:#b3261e}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}th,td{border:1px solid #d9dfe8;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f1f4f8}
+.note{background:#fff7e6;border:1px solid #f0d9a8;padding:10px 12px;border-radius:6px}
+@media print{body{margin:0}}
+</style></head><body>
+<h1>Vendor lock-in assessment</h1>
+<p class="meta">{{ r.application }} · Provider: {{ r.provider }} · Generated {{ generated }} · Methodology v{{ r.methodology_version }}</p>
+
+<div class="score"><div class="big {{ r.overall.classification }}">{{ r.overall.score if r.overall.score is not none else "n/a" }}<small> / 100</small></div>
+<div><strong class="{{ r.overall.classification }}">{{ r.overall.classification }}{% if r.overall.score is not none %} risk{% endif %}</strong><br>
+Coverage: {{ r.overall.coverage.rated }} of {{ r.overall.coverage.total }} services rated ({{ r.overall.coverage.percent }}%)
+{% if r.overall.range_if_unassessed %}<br>Range if unassessed services were rated best/worst case: {{ r.overall.range_if_unassessed.min }} to {{ r.overall.range_if_unassessed.max }}{% endif %}</div></div>
+
+{% if r.unassessed %}<div class="note"><strong>Manual assessment needed.</strong> These services are excluded from the score:
+<ul>{% for u in r.unassessed %}<li>{{ u.name }} ({{ u.category }})</li>{% endfor %}</ul></div>{% endif %}
+
+<h2>Risk breakdown by factor</h2>
+<table><tr><th>Factor</th><th>Weight</th><th>Average (0-100)</th><th>Points contributed</th></tr>
+{% for f in r.factor_breakdown %}<tr><td>{{ f.label }}</td><td>{{ (f.weight*100)|round|int }}%</td><td>{{ f.average_score if f.average_score is not none else "-" }}</td><td>{{ f.contribution if f.contribution is not none else "-" }} / {{ f.max_contribution }}</td></tr>{% endfor %}</table>
+
+<h2>Service analysis</h2>
+<table><tr><th>Service</th><th>Category</th><th>Score</th><th>Risk</th><th>Share</th><th>Points</th></tr>
+{% for s in r.services %}<tr><td>{{ s.name }}<br><small>{{ s.provider }} · {{ "declared by user" if s.source == "user_declared" else "catalog" }}</small></td><td>{{ s.category }}</td><td>{{ s.score }}</td><td class="{{ s.classification }}">{{ s.classification }}</td><td>{{ s.share_percent }}%</td><td>{{ s.contribution }}</td></tr>{% endfor %}</table>
+{% for s in r.services %}<p><strong>{{ s.name }}.</strong> {{ s.explanation }}<br><small>Basis: {{ s.basis }}</small></p>{% endfor %}
+
+<h2>Recommendations</h2>
+{% if r.recommendations %}<ul>{% for rec in r.recommendations %}<li><strong>{{ rec.title }}</strong> ({{ rec.priority }}): {{ rec.detail }}</li>{% endfor %}</ul>{% else %}<p>None.</p>{% endif %}
+
+<h2>Method</h2>
+<p>Service score = Σ (factor weight × level × 100). Architecture score = Σ (category weight × service score) ÷ Σ category weight. Bands: {% for b in m.bands %}{{ b.name }} {{ b.range }}{% if not loop.last %}, {% endif %}{% endfor %}. Provider names do not affect the score. Unknown services are never scored.</p>
+<p class="meta">{{ m.meta.disclaimer }}</p>
+</body></html>

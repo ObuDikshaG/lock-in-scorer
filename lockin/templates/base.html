@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Lock-In Scorer{% endblock %}</title>
+  <meta name="description" content="Rate the vendor lock-in risk of a cloud architecture with a transparent, deterministic score.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{{ url_for('main.index') }}"><span class="brand-mark" aria-hidden="true"></span>Lock-In Scorer</a>
+      <nav class="nav" aria-label="Primary">
+        {% block nav %}
+        <a href="{{ url_for('main.index') }}">Assess</a>
+        <a href="{{ url_for('main.methodology_page') }}">Methodology</a>
+        {% endblock %}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">{% block content %}{% endblock %}</main>
+  <footer class="footer wrap">
+    <p>Scores are deterministic and based on analyst-assigned service ratings. They support architecture decisions; they do not replace a manual review.</p>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

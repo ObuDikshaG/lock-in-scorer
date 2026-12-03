@@ -1,0 +1,675 @@
+{
+  "meta": {
+    "version": "1.0",
+    "disclaimer": "Ratings are analyst-assigned from the rubric in the methodology page, using publicly known characteristics of each service. They are inputs to a deterministic formula, not measurements. Review and edit this file against current provider documentation; services not listed here are never scored automatically."
+  },
+  "services": [
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL (self-managed)",
+      "provider": "Open source",
+      "category": "database",
+      "aliases": [
+        "Postgres"
+      ],
+      "attributes": {
+        "vendor_availability": "multi_vendor",
+        "runtime_portability": "portable",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "standard"
+      },
+      "basis": "Open-source relational engine using the standard PostgreSQL protocol; runs on any provider or on-premises; pg_dump/pg_restore give portable exports."
+    },
+    {
+      "id": "azure-postgresql",
+      "name": "Azure Database for PostgreSQL",
+      "provider": "Microsoft Azure",
+      "category": "database",
+      "aliases": [
+        "Azure PostgreSQL"
+      ],
+      "attributes": {
+        "vendor_availability": "multi_vendor",
+        "runtime_portability": "adaptation",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "standard"
+      },
+      "basis": "Managed service around the open-source PostgreSQL engine, which many vendors offer. Provider-specific configuration and extensions may need adaptation when moving."
+    },
+    {
+      "id": "aws-aurora-postgresql",
+      "name": "Amazon Aurora (PostgreSQL-compatible)",
+      "provider": "Amazon Web Services",
+      "category": "database",
+      "aliases": [
+        "Aurora PostgreSQL",
+        "Amazon Aurora"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "moderate",
+        "api_openness": "standard"
+      },
+      "basis": "PostgreSQL-compatible clients and logical dumps work, but the engine and storage layer run only on AWS, and Aurora-specific features are AWS-only."
+    },
+    {
+      "id": "azure-sql-database",
+      "name": "Azure SQL Database",
+      "provider": "Microsoft Azure",
+      "category": "database",
+      "aliases": [
+        "Azure SQL"
+      ],
+      "attributes": {
+        "vendor_availability": "limited",
+        "runtime_portability": "adaptation",
+        "alternatives_availability": "some",
+        "data_portability": "export_tools",
+        "migration_effort": "moderate",
+        "api_openness": "mixed"
+      },
+      "basis": "Managed SQL Server engine using T-SQL, a vendor dialect. SQL Server also runs elsewhere and BACPAC export exists, but moving to another engine needs T-SQL conversion."
+    },
+    {
+      "id": "azure-cosmos-db",
+      "name": "Azure Cosmos DB",
+      "provider": "Microsoft Azure",
+      "category": "database",
+      "aliases": [
+        "Cosmos DB",
+        "CosmosDB"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "some",
+        "data_portability": "export_tools",
+        "migration_effort": "high",
+        "api_openness": "proprietary"
+      },
+      "basis": "Managed multi-model database whose native API and consistency/throughput model are Azure-specific. Compatibility APIs for other databases exist but behaviour differs from the original engines."
+    },
+    {
+      "id": "aws-dynamodb",
+      "name": "Amazon DynamoDB",
+      "provider": "Amazon Web Services",
+      "category": "database",
+      "aliases": [
+        "DynamoDB"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "some",
+        "data_portability": "export_tools",
+        "migration_effort": "high",
+        "api_openness": "proprietary"
+      },
+      "basis": "Managed key-value/document store with an AWS-specific API, data model and capacity model. Some third-party systems offer DynamoDB-compatible APIs; DynamoDB Local is for development only."
+    },
+    {
+      "id": "gcp-firestore",
+      "name": "Google Cloud Firestore",
+      "provider": "Google Cloud",
+      "category": "database",
+      "aliases": [
+        "Firestore",
+        "Cloud Firestore"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "some",
+        "data_portability": "export_tools",
+        "migration_effort": "high",
+        "api_openness": "proprietary"
+      },
+      "basis": "Managed document database accessed through Google-specific APIs and client libraries; managed export/import is available."
+    },
+    {
+      "id": "gcp-bigquery",
+      "name": "Google BigQuery",
+      "provider": "Google Cloud",
+      "category": "database",
+      "aliases": [
+        "BigQuery"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "some",
+        "data_portability": "export_tools",
+        "migration_effort": "high",
+        "api_openness": "mixed"
+      },
+      "basis": "Serverless analytics warehouse using GoogleSQL (ANSI-based with extensions); not self-hostable. Data can be exported to open file formats through export jobs."
+    },
+    {
+      "id": "aws-s3",
+      "name": "Amazon S3",
+      "provider": "Amazon Web Services",
+      "category": "storage",
+      "aliases": [
+        "S3",
+        "AWS S3",
+        "Amazon Simple Storage Service"
+      ],
+      "attributes": {
+        "vendor_availability": "limited",
+        "runtime_portability": "portable",
+        "alternatives_availability": "some",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "mixed"
+      },
+      "basis": "Object storage whose API is implemented by many other products, and objects are plain files. Provider-specific features (IAM policies, event notifications) may need rework."
+    },
+    {
+      "id": "azure-blob-storage",
+      "name": "Azure Blob Storage",
+      "provider": "Microsoft Azure",
+      "category": "storage",
+      "aliases": [
+        "Blob Storage",
+        "Azure Blob"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "proprietary"
+      },
+      "basis": "Object storage with an Azure-specific API and no production self-hosted equivalent (the Azurite emulator is for development). Objects are plain files and bulk copy tools exist."
+    },
+    {
+      "id": "gcp-cloud-storage",
+      "name": "Google Cloud Storage",
+      "provider": "Google Cloud",
+      "category": "storage",
+      "aliases": [
+        "GCS",
+        "Cloud Storage"
+      ],
+      "attributes": {
+        "vendor_availability": "limited",
+        "runtime_portability": "bound",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "mixed"
+      },
+      "basis": "Object storage with a native API plus an S3-interoperability XML API; objects are plain files."
+    },
+    {
+      "id": "minio",
+      "name": "MinIO (self-hosted)",
+      "provider": "Open source",
+      "category": "storage",
+      "aliases": [
+        "MinIO"
+      ],
+      "attributes": {
+        "vendor_availability": "limited",
+        "runtime_portability": "portable",
+        "alternatives_availability": "some",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "mixed"
+      },
+      "basis": "Self-hosted S3-compatible object storage that runs on any infrastructure."
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes (any distribution)",
+      "provider": "Open source",
+      "category": "compute",
+      "aliases": [
+        "K8s"
+      ],
+      "attributes": {
+        "vendor_availability": "multi_vendor",
+        "runtime_portability": "portable",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "standard"
+      },
+      "basis": "Open, vendor-neutral container orchestration with a standard API; runs on any provider or on-premises."
+    },
+    {
+      "id": "azure-aks",
+      "name": "Azure Kubernetes Service",
+      "provider": "Microsoft Azure",
+      "category": "compute",
+      "aliases": [
+        "AKS"
+      ],
+      "attributes": {
+        "vendor_availability": "multi_vendor",
+        "runtime_portability": "adaptation",
+        "alternatives_availability": "many",
+        "data_portability": "export_tools",
+        "migration_effort": "low",
+        "api_openness": "standard"
+      },
+      "basis": "Managed, conformant Kubernetes. Workloads are portable, but cloud-specific integrations (load balancers, storage classes, identity) must be re-mapped."
+    },
+    {
+      "id": "aws-eks",
+      "name": "Amazon EKS",
+      "provider": "Amazon Web Services",
+      "category": "compute",
+      "aliases": [
+        "EKS",
+        "Elastic Kubernetes Service"
+      ],
+      "attributes": {
+        "vendor_availability": "multi_vendor",
+        "runtime_portability": "adaptation",
+        "alternatives_availability": "many",
+        "data_portability": "export_tools",
+        "migration_effort": "low",
+        "api_openness": "standard"
+      },
+      "basis": "Managed, conformant Kubernetes. Workloads are portable, but cloud-specific integrations must be re-mapped."
+    },
+    {
+      "id": "azure-app-service",
+      "name": "Azure App Service",
+      "provider": "Microsoft Azure",
+      "category": "compute",
+      "aliases": [
+        "App Service",
+        "Azure Web Apps"
+      ],
+      "attributes": {
+        "vendor_availability": "limited",
+        "runtime_portability": "adaptation",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "moderate",
+        "api_openness": "standard"
+      },
+      "basis": "PaaS hosting for standard web apps and containers. Application code is generally portable; deployment settings and platform features must be rebuilt elsewhere."
+    },
+    {
+      "id": "aws-lambda",
+      "name": "AWS Lambda",
+      "provider": "Amazon Web Services",
+      "category": "compute",
+      "aliases": [
+        "Lambda"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "some",
+        "data_portability": "open_format",
+        "migration_effort": "moderate",
+        "api_openness": "proprietary"
+      },
+      "basis": "Function-as-a-service with AWS-specific handler/event models and triggers; the managed runtime cannot be run elsewhere. Open-source FaaS alternatives exist."
+    },
+    {
+      "id": "azure-functions",
+      "name": "Azure Functions",
+      "provider": "Microsoft Azure",
+      "category": "compute",
+      "aliases": [
+        "Functions"
+      ],
+      "attributes": {
+        "vendor_availability": "limited",
+        "runtime_portability": "adaptation",
+        "alternatives_availability": "some",
+        "data_portability": "open_format",
+        "migration_effort": "moderate",
+        "api_openness": "mixed"
+      },
+      "basis": "Function-as-a-service; the Functions host is open source and can run in containers, but triggers and bindings are Azure-specific extensions."
+    },
+    {
+      "id": "gcp-cloud-run",
+      "name": "Google Cloud Run",
+      "provider": "Google Cloud",
+      "category": "compute",
+      "aliases": [
+        "Cloud Run"
+      ],
+      "attributes": {
+        "vendor_availability": "limited",
+        "runtime_portability": "portable",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "standard"
+      },
+      "basis": "Runs standard containers and exposes a Knative Serving-compatible model, so workloads can move to other container platforms."
+    },
+    {
+      "id": "virtual-machines",
+      "name": "Virtual machines (IaaS, any provider)",
+      "provider": "Any provider",
+      "category": "compute",
+      "aliases": [
+        "VM",
+        "EC2",
+        "Azure VM",
+        "Compute Engine"
+      ],
+      "attributes": {
+        "vendor_availability": "multi_vendor",
+        "runtime_portability": "adaptation",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "moderate",
+        "api_openness": "standard"
+      },
+      "basis": "Commodity compute offered by all major providers; image formats and provider tooling may need conversion."
+    },
+    {
+      "id": "apache-kafka",
+      "name": "Apache Kafka (self-managed)",
+      "provider": "Open source",
+      "category": "messaging",
+      "aliases": [
+        "Kafka"
+      ],
+      "attributes": {
+        "vendor_availability": "multi_vendor",
+        "runtime_portability": "portable",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "standard"
+      },
+      "basis": "Open-source event streaming platform with a widely implemented protocol; runs anywhere."
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ (self-managed)",
+      "provider": "Open source",
+      "category": "messaging",
+      "aliases": [
+        "RabbitMQ"
+      ],
+      "attributes": {
+        "vendor_availability": "multi_vendor",
+        "runtime_portability": "portable",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "standard"
+      },
+      "basis": "Open-source message broker supporting open protocols such as AMQP; runs anywhere."
+    },
+    {
+      "id": "aws-sqs",
+      "name": "Amazon SQS",
+      "provider": "Amazon Web Services",
+      "category": "messaging",
+      "aliases": [
+        "SQS",
+        "Simple Queue Service"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "moderate",
+        "api_openness": "proprietary"
+      },
+      "basis": "Managed queue accessed only through the AWS API and SDKs; many queue/broker alternatives exist; messages are transient."
+    },
+    {
+      "id": "azure-service-bus",
+      "name": "Azure Service Bus",
+      "provider": "Microsoft Azure",
+      "category": "messaging",
+      "aliases": [
+        "Service Bus"
+      ],
+      "attributes": {
+        "vendor_availability": "limited",
+        "runtime_portability": "bound",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "moderate",
+        "api_openness": "mixed"
+      },
+      "basis": "Managed broker that supports AMQP 1.0 (an open protocol) alongside Azure-specific features; many broker alternatives exist."
+    },
+    {
+      "id": "gcp-pubsub",
+      "name": "Google Cloud Pub/Sub",
+      "provider": "Google Cloud",
+      "category": "messaging",
+      "aliases": [
+        "Pub/Sub",
+        "PubSub"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "moderate",
+        "api_openness": "proprietary"
+      },
+      "basis": "Managed messaging service with a Google-specific API; many broker alternatives exist; messages are transient."
+    },
+    {
+      "id": "keycloak",
+      "name": "Keycloak (self-hosted)",
+      "provider": "Open source",
+      "category": "authentication",
+      "aliases": [
+        "Keycloak"
+      ],
+      "attributes": {
+        "vendor_availability": "multi_vendor",
+        "runtime_portability": "portable",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "standard"
+      },
+      "basis": "Open-source identity provider using OIDC/SAML; realm configuration and user data (including credential hashes) can be exported."
+    },
+    {
+      "id": "azure-entra-id",
+      "name": "Microsoft Entra ID",
+      "provider": "Microsoft Azure",
+      "category": "authentication",
+      "aliases": [
+        "Azure AD",
+        "Azure Active Directory",
+        "Entra ID"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "many",
+        "data_portability": "restricted",
+        "migration_effort": "moderate",
+        "api_openness": "mixed"
+      },
+      "basis": "Hosted identity provider that supports OIDC/SAML, but password hashes are not normally exportable, so a migration typically requires credential resets."
+    },
+    {
+      "id": "aws-cognito",
+      "name": "Amazon Cognito",
+      "provider": "Amazon Web Services",
+      "category": "authentication",
+      "aliases": [
+        "Cognito"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "many",
+        "data_portability": "restricted",
+        "migration_effort": "moderate",
+        "api_openness": "mixed"
+      },
+      "basis": "Hosted user directory supporting OIDC/SAML; password hashes are not normally exportable, so a migration typically requires credential resets."
+    },
+    {
+      "id": "firebase-auth",
+      "name": "Firebase Authentication",
+      "provider": "Google Cloud",
+      "category": "authentication",
+      "aliases": [
+        "Firebase Auth"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "many",
+        "data_portability": "export_tools",
+        "migration_effort": "moderate",
+        "api_openness": "proprietary"
+      },
+      "basis": "Hosted authentication used through Google/Firebase SDKs; user records can be exported with Firebase tooling, including password hash parameters."
+    },
+    {
+      "id": "nginx",
+      "name": "NGINX (self-managed)",
+      "provider": "Open source",
+      "category": "networking",
+      "aliases": [
+        "nginx"
+      ],
+      "attributes": {
+        "vendor_availability": "multi_vendor",
+        "runtime_portability": "portable",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "standard"
+      },
+      "basis": "Open-source reverse proxy / load balancer configured with portable text configuration; runs anywhere."
+    },
+    {
+      "id": "aws-alb",
+      "name": "AWS Application Load Balancer",
+      "provider": "Amazon Web Services",
+      "category": "networking",
+      "aliases": [
+        "ALB",
+        "Application Load Balancer"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "moderate",
+        "api_openness": "mixed"
+      },
+      "basis": "Managed L7 load balancer that exists only on AWS; traffic is standard HTTP but listener rules and infrastructure code must be rebuilt."
+    },
+    {
+      "id": "azure-application-gateway",
+      "name": "Azure Application Gateway",
+      "provider": "Microsoft Azure",
+      "category": "networking",
+      "aliases": [
+        "Application Gateway"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "moderate",
+        "api_openness": "mixed"
+      },
+      "basis": "Managed L7 load balancer that exists only on Azure; traffic is standard HTTP but rules and infrastructure code must be rebuilt."
+    },
+    {
+      "id": "prometheus-grafana",
+      "name": "Prometheus + Grafana (self-hosted)",
+      "provider": "Open source",
+      "category": "monitoring",
+      "aliases": [
+        "Prometheus",
+        "Grafana"
+      ],
+      "attributes": {
+        "vendor_availability": "multi_vendor",
+        "runtime_portability": "portable",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "standard"
+      },
+      "basis": "Open-source metrics collection and dashboards with open formats; runs anywhere."
+    },
+    {
+      "id": "opentelemetry",
+      "name": "OpenTelemetry",
+      "provider": "Open source",
+      "category": "monitoring",
+      "aliases": [
+        "OTel"
+      ],
+      "attributes": {
+        "vendor_availability": "multi_vendor",
+        "runtime_portability": "portable",
+        "alternatives_availability": "many",
+        "data_portability": "open_format",
+        "migration_effort": "low",
+        "api_openness": "standard"
+      },
+      "basis": "Vendor-neutral instrumentation standard; telemetry can be sent to many backends."
+    },
+    {
+      "id": "aws-cloudwatch",
+      "name": "Amazon CloudWatch",
+      "provider": "Amazon Web Services",
+      "category": "monitoring",
+      "aliases": [
+        "CloudWatch"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "many",
+        "data_portability": "export_tools",
+        "migration_effort": "moderate",
+        "api_openness": "mixed"
+      },
+      "basis": "Managed monitoring only on AWS; supports some open ingestion paths, but dashboards, alarms and log queries are AWS-specific."
+    },
+    {
+      "id": "azure-monitor",
+      "name": "Azure Monitor / Application Insights",
+      "provider": "Microsoft Azure",
+      "category": "monitoring",
+      "aliases": [
+        "Application Insights",
+        "Azure Application Insights"
+      ],
+      "attributes": {
+        "vendor_availability": "single_vendor",
+        "runtime_portability": "bound",
+        "alternatives_availability": "many",
+        "data_portability": "export_tools",
+        "migration_effort": "moderate",
+        "api_openness": "mixed"
+      },
+      "basis": "Managed monitoring only on Azure; supports OpenTelemetry ingestion, but dashboards, alerts and queries are Azure-specific."
+    }
+  ]
+}

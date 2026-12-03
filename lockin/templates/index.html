@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block nav %}
+<button type="button" class="tab is-active" data-view="assess">Assess</button>
+<button type="button" class="tab" data-view="compare">Compare</button>
+<a href="{{ url_for('main.methodology_page') }}">Methodology</a>
+{% endblock %}
+{% block content %}
+<section class="intro">
+  <h1>How tied to your vendors is this architecture?</h1>
+  <p>List the services your design uses. You get a 0 to 100 lock-in score, the reasoning behind it for every service, and the changes that would reduce it. Unknown services are flagged for you to assess, never guessed.</p>
+</section>
+
+<section id="view-assess" class="view" aria-labelledby="assess-h">
+  <h2 id="assess-h" class="sr-only">Assess one architecture</h2>
+  <div id="assess-form"></div>
+  <div class="actions"><button type="button" id="assess-btn" class="btn btn-primary">Calculate lock-in score</button></div>
+  <div id="assess-results" aria-live="polite"></div>
+</section>
+
+<section id="view-compare" class="view hidden" aria-labelledby="compare-h">
+  <h2 id="compare-h" class="sr-only">Compare two architectures</h2>
+  <div class="compare-grid">
+    <div><h3 class="side-title">Architecture A</h3><div id="compare-form-a"></div></div>
+    <div><h3 class="side-title">Architecture B</h3><div id="compare-form-b"></div></div>
+  </div>
+  <div class="actions"><button type="button" id="compare-btn" class="btn btn-primary">Compare architectures</button></div>
+  <div id="compare-results" aria-live="polite"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>{% endblock %}

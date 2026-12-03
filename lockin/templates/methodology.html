@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Scoring methodology · Lock-In Scorer{% endblock %}
+{% block content %}
+<article class="doc">
+  <h1>Scoring methodology</h1>
+  <p class="lead">Version {{ m.version }}. Every score is the result of a fixed formula applied to documented inputs. The same input always produces the same output, and the tool never calls an external service.</p>
+
+  <h2>1. What is measured</h2>
+  <p>Each service is rated on six lock-in factors. Each factor has three choices with fixed levels: 0 (low lock-in), 0.5 (moderate) and 1 (high).</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Factor</th><th>Weight</th><th>Question</th><th>Choices (level)</th></tr></thead>
+    <tbody>
+    {% for f in m.factors %}
+      <tr><td>{{ f.label }}</td><td>{{ (f.weight * 100)|round|int }}%</td><td>{{ f.question }}</td>
+      <td>{% for o in f.options %}{{ o.label }} ({{ o.level }}){% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p>Vendor-specific dependency and portability carry 20% each because they describe the structural dependency. The other four factors carry 15% each. Weights are constants in <code>lockin/scoring.py</code> and must sum to 100%.</p>
+
+  <h2>2. Service score</h2>
+  <p class="formula">Service score = Σ (factor weight × factor level × 100)</p>
+  <p>Result: 0 to 100. Example: a service rated "a few vendors" (0.5), "cannot run outside the vendor" (1), "some alternatives" (0.5), "export needs tooling" (0.5), "high migration effort" (1) and "standard core with extensions" (0.5) scores 0.20×0.5 + 0.20×1 + 0.15×0.5 + 0.15×0.5 + 0.15×1 + 0.15×0.5 = 0.675, so 67.5.</p>
+
+  <h2>3. Architecture score</h2>
+  <p class="formula">Architecture score = Σ (category weight × service score) ÷ Σ category weight</p>
+  <p>Services in categories where data or identity is hard to move count more:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Category</th><th>Weight</th></tr></thead>
+    <tbody>{% for k, c in m.categories.items() %}<tr><td>{{ c.label }}</td><td>{{ c.weight }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p>Each service's contribution is its share of the total category weight multiplied by its score. Contributions add up exactly to the architecture score, and the factor breakdown on the dashboard adds up to it too.</p>
+
+  <h2>4. Classification</h2>
+  <p>The score is rounded half-up to a whole number, then classified:</p>
+  <ul>{% for b in m.bands %}<li><strong>{{ b.name }} risk</strong>: {{ b.range }}</li>{% endfor %}</ul>
+
+  <h2>5. Providers do not decide the score</h2>
+  <p>The cloud provider you pick is descriptive only. A service is not rated high because it belongs to Azure, AWS or Google Cloud. It is rated on what it actually is: whether its API is open, whether the engine runs elsewhere, whether your data can leave in open formats, and how hard migration would be. For example, a managed service around an open-source engine can score low, while a proprietary database with its own API scores high.</p>
+
+  <h2>6. Unknown services</h2>
+  <p>A service that is not in the catalog and has no declared characteristics is <strong>excluded from the score</strong> and listed for manual assessment. Nothing is guessed. The dashboard shows how many services were rated (coverage) and a best-case to worst-case range, calculated by scoring the unknown services at 0 and at 100. You can also declare a custom service's six characteristics yourself; it is then labelled "declared by the user".</p>
+
+  <h2>7. Where the ratings come from</h2>
+  <p>{{ m.meta.disclaimer }} Each catalog entry includes a short basis explaining its ratings, and the data lives in <code>lockin/data/services.json</code>.</p>
+
+  <h2>8. Limitations</h2>
+  <ul>
+    <li>Ratings are analyst-assigned judgements applied through a fixed rubric. Reasonable reviewers may rate some services differently, so edit the catalog to match your own review.</li>
+    <li>The score does not model cost, egress fees, contracts, data volume, team skills or regulatory constraints.</li>
+    <li>It measures how hard leaving would be, not whether leaving is a good idea. Lock-in can be an acceptable trade-off for productivity.</li>
+    <li>Service capabilities change over time. Verify catalog entries against current provider documentation.</li>
+  </ul>
+</article>
+{% endblock %}
